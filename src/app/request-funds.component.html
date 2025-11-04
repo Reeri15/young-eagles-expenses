@@ -1,0 +1,63 @@
+<div class="request-funds-container">
+  <h2>Request Funds</h2>
+  
+  <div class="required-note">
+    <span class="asterisk">*</span> Required fields
+  </div>
+  
+  <form (ngSubmit)="submitRequest()" *ngIf="!submitted" class="request-form">
+    <!-- Required fields section -->
+    <div class="form-section">
+      <h3>Required Information</h3>
+      
+      <div class="field-group">
+        <label>First Name <span class="asterisk">*</span></label>
+        <input type="text" [(ngModel)]="request.name" name="name" placeholder="Enter your first name" required />
+      </div>
+      
+      <div class="field-group">
+        <label>Last Name <span class="asterisk">*</span></label>
+        <input type="text" [(ngModel)]="request.lastName" name="lastName" placeholder="Enter your last name" required />
+      </div>
+      
+      <div class="field-group">
+        <label>Position <span class="asterisk">*</span></label>
+        <input type="text" [(ngModel)]="request.position" name="position" placeholder="Enter your position/role" required />
+      </div>
+      
+      <div class="field-group">
+        <label>Expense Date <span class="asterisk">*</span></label>
+        <input type="date" [(ngModel)]="request.date" name="date" required [min]="minAllowedDate" [max]="maxAllowedDate" title="Select expense date (within last month)" />
+      </div>
+    </div>
+
+    <!-- Fields that become available after date selection -->
+    <div class="form-section" [class.disabled-section]="!isDateSelected">
+      <h3>Request Details 
+        <span class="availability-note">({{ isDateSelected ? 'complete the fields below' : 'select a date first' }})</span>
+      </h3>
+      
+      <div class="field-group">
+        <label>Amount <span class="asterisk">*</span></label>
+        <input type="number" [(ngModel)]="request.amount" name="amount" placeholder="Enter amount in Rands" required min="1" [disabled]="!isDateSelected" title="Enter the amount you are requesting" />
+      </div>
+      
+      <div class="field-group">
+        <label>Reason for Request <span class="asterisk">*</span></label>
+        <input type="text" [(ngModel)]="request.reason" name="reason" placeholder="Explain why you need these funds" required [disabled]="!isDateSelected" title="Provide a clear reason for your request" />
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="!isFormValid()" [class.disabled]="!isFormValid()">
+      {{ isFormValid() ? 'Submit Request' : 'Complete Required Fields' }}
+    </button>
+  </form>
+  <div *ngIf="submitted" class="confirmation">
+    <p>Your request for <strong>R{{ request.amount }}</strong> has been submitted.</p>
+    <p><strong>Name:</strong> {{ request.name }} {{ request.lastName }}</p>
+    <p><strong>Position:</strong> {{ request.position }}</p>
+    <p><strong>Reason:</strong> {{ request.reason }}</p>
+    <p><strong>Date:</strong> {{ request.date }}</p>
+    <button (click)="submitted=false">Submit Another Request</button>
+  </div>
+</div>

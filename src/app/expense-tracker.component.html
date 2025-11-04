@@ -1,0 +1,140 @@
+<main class="tracker-container">
+  <header>
+    <h1>Young Eagles Daycare</h1>
+    <h2>Expense Tracker</h2>
+  </header>
+  
+  <section class="request-funds-container" aria-labelledby="request-heading">
+    <h3 id="request-heading">Request Funds</h3>
+    
+    <form (ngSubmit)="submitRequest()" *ngIf="!submitted" class="request-form" novalidate>
+      <div class="input-group">
+        <label for="firstName" class="sr-only">First Name</label>
+        <input 
+          type="text" 
+          id="firstName"
+          [(ngModel)]="request.name" 
+          name="name" 
+          placeholder="First Name" 
+          required 
+          aria-describedby="firstName-error" />
+      </div>
+      
+      <div class="input-group">
+        <label for="lastName" class="sr-only">Last Name</label>
+        <input 
+          type="text" 
+          id="lastName"
+          [(ngModel)]="request.lastName" 
+          name="lastName" 
+          placeholder="Last Name" 
+          required 
+          aria-describedby="lastName-error" />
+      </div>
+      
+      <div class="input-group">
+        <label for="position" class="sr-only">Position</label>
+        <input 
+          type="text" 
+          id="position"
+          [(ngModel)]="request.position" 
+          name="position" 
+          placeholder="Position" 
+          required 
+          aria-describedby="position-error" />
+      </div>
+      
+      <div class="input-group">
+        <label for="date" class="sr-only">Date</label>
+        <input 
+          type="date" 
+          id="date"
+          [(ngModel)]="request.date" 
+          name="date" 
+          required 
+          aria-describedby="date-error" />
+      </div>
+      
+      <div class="input-group">
+        <label for="amount" class="sr-only">Amount in Rand</label>
+        <input 
+          type="number" 
+          id="amount"
+          [(ngModel)]="request.amount" 
+          name="amount" 
+          placeholder="Amount (R)" 
+          required 
+          min="1" 
+          step="0.01"
+          aria-describedby="amount-error" />
+      </div>
+      
+      <div class="input-group">
+        <label for="reason" class="sr-only">Reason for request</label>
+        <input 
+          type="text" 
+          id="reason"
+          [(ngModel)]="request.reason" 
+          name="reason" 
+          placeholder="Reason for request" 
+          required 
+          aria-describedby="reason-error" />
+      </div>
+      
+      <button type="submit" class="submit-btn">Submit Request</button>
+    </form>
+    
+    <div *ngIf="submitted" class="confirmation" role="alert" aria-live="polite">
+      <h4>Request Submitted Successfully</h4>
+      <div class="confirmation-details">
+        <p><span class="label">Amount:</span> <strong>{{ request.amount | currency:'ZAR':'symbol':'1.2-2' }}</strong></p>
+        <p><span class="label">Name:</span> {{ request.name }} {{ request.lastName }}</p>
+        <p><span class="label">Position:</span> {{ request.position }}</p>
+        <p><span class="label">Reason:</span> {{ request.reason }}</p>
+        <p><span class="label">Date:</span> {{ request.date | date:'mediumDate' }}</p>
+      </div>
+      <button (click)="resetForm()" class="new-request-btn">Submit Another Request</button>
+    </div>
+  </section>
+  
+  <section class="expense-list" aria-labelledby="expenses-heading" *ngIf="requests.length > 0">
+    <h3 id="expenses-heading">Expense History</h3>
+    <div class="table-container">
+      <table role="table" aria-label="Expense requests table">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Name</th>
+            <th scope="col">Last Name</th>
+            <th scope="col">Position</th>
+            <th scope="col">Reason</th>
+            <th scope="col">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let request of requests; trackBy: trackByRequestId">
+            <td>{{ request.date | date:'shortDate' }}</td>
+            <td>{{ request.name }}</td>
+            <td>{{ request.lastName }}</td>
+            <td>{{ request.position }}</td>
+            <td>{{ request.reason }}</td>
+            <td class="amount-cell">{{ request.amount | currency:'ZAR':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+  <section class="total" *ngIf="requests.length > 0" aria-labelledby="total-heading">
+    <h3 id="total-heading" class="sr-only">Total Expenditure</h3>
+    <div class="total-amount">
+      <span class="total-label">Total Expenditure:</span>
+      <span class="total-value">{{ total | currency:'ZAR':'symbol':'1.2-2' }}</span>
+    </div>
+  </section>
+  
+  <div *ngIf="requests.length === 0" class="empty-state">
+    <h3>No expenses recorded yet</h3>
+    <p>Submit your first expense request using the form above.</p>
+  </div>
+</main>

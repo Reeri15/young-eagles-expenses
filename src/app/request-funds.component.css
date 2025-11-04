@@ -1,0 +1,120 @@
+.request-funds-container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 2em;
+  background: linear-gradient(135deg, #FF69B4 0%, #4169E1 25%, #FFD700 50%, #32CD32 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+}
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.request-form input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1em;
+}
+.form-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.form-section h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.1em;
+  color: #333;
+  font-weight: 600;
+}
+.availability-note {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: #666;
+  font-style: italic;
+}
+.request-form button:disabled {
+  background: #ccc !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.request-form button.disabled {
+  background: #ccc !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.required-note {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 0.9em;
+  color: #333;
+  text-align: center;
+}
+.asterisk {
+  color: #e74c3c;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+.field-group {
+  margin-bottom: 16px;
+}
+.field-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95em;
+}
+.field-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+.field-group input:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+.field-group input:disabled {
+  background-color: #f8f8f8;
+  color: #999;
+  cursor: not-allowed;
+  border-color: #e0e0e0;
+}
+.disabled-section {
+  opacity: 0.7;
+}
+.disabled-section h3 {
+  color: #666;
+}
+.request-form button {
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #f8b6d2 0%, #b6a4f8 50%, #a4e8f8 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 16px;
+}
+.confirmation {
+  background: rgba(255,255,255,0.8);
+  padding: 1em;
+  border-radius: 12px;
+  text-align: center;
+}
